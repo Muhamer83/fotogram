@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fotogram</title>
+    <link rel="stylesheet" href="style/fotogram.css" />
+    <link rel="stylesheet" href="style/dialog.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.png" />
+  </head>
+
+  <body onload="renderImages()">
+    <!-- Header with logo -->
+    <div class="header">
+      <img class="logo" src="./img/logo.svg" alt="logo" />
+    </div>
+
+    <h1>mein Fotoalbum</h1>
+
+    <!-- Container for image thumbnails -->
+    <div id="content"></div>
+
+    <!-- Fixed dialog for large image view -->
+    <dialog id="image-dialog" onclick="this.close()">
+      <!-- Close button -->
+      <button
+        id="close-btn"
+        type="button"
+        aria-label="Close"
+        onclick="event.stopPropagation(); this.closest('dialog').close()"
+      >
+        ×
+      </button>
+
+      <div class="dialog-content">
+        <!-- Main image -->
+        <section aria-label="Large view of selected photo">
+          <img id="dialog-img" src="" alt="Large view" />
+        </section>
+
+        <!-- Navigation buttons -->
+        <section aria-label="Image navigation">
+          <div class="button-row">
+            <button
+              id="left-btn"
+              type="button"
+              aria-label="Previous image"
+              onclick="showPrev()"
+            >
+              &lt;
+            </button>
+            <button
+              id="right-btn"
+              type="button"
+              aria-label="Next image"
+              onclick="showNext()"
+            >
+              &gt;
+            </button>
+          </div>
+        </section>
+      </div>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="script/fotogram.js"></script>
+    <script src="script/dialog.js"></script>
+  </body>
+</html>
